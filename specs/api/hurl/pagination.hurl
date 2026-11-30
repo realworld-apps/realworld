@@ -67,6 +67,15 @@ jsonpath "$.*" count == 2
 jsonpath "$.articles[0].*" count == 9
 jsonpath "$.articles[0].author.*" count == 4
 
+# List with offset beyond total articles returns empty list
+GET {{host}}/api/articles?author=page_{{uid}}&limit=1&offset=2
+HTTP 200
+[Asserts]
+jsonpath "$.articles" isList
+jsonpath "$.articles" count == 0
+jsonpath "$.articlesCount" == 2
+jsonpath "$.*" count == 2
+
 # Cleanup
 DELETE {{host}}/api/articles/{{slug1}}
 Authorization: Token {{token}}

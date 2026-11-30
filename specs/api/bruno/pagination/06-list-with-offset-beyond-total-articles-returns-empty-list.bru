@@ -1,0 +1,22 @@
+meta {
+  name: List with offset beyond total articles returns empty list
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{host}}/api/articles?author=page_{{uid}}&limit=1&offset=2
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+}
+
+script:post-response {
+  expect(Array.isArray(res.body.articles)).to.eql(true);
+  expect(res.body.articles.length).to.eql(0);
+  expect(res.body.articlesCount).to.eql(2);
+  expect(Object.keys(res.body).length).to.eql(2);
+}
