@@ -81,6 +81,10 @@ export default defineConfig({
                     {
                         label: 'Expectations',
                         slug: 'implementation-creation/expectations',
+                    },
+                    {
+                        label: 'README guidelines',
+                        slug: 'implementation-creation/readme-guidelines',
                     }
 
                 ]
