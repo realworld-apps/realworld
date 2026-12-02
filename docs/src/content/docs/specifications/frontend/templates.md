@@ -436,6 +436,8 @@ The Home page includes up to three tabs:
 
 ### Create/Edit Article
 
+Implementations **must** render a visible `.form-text` hint inside `.editor-page form` matching `/press (enter|return) to add a tag/i` (for example, `<small class="form-text text-muted">Press Enter to add a tag</small>`) while keeping `placeholder="Enter tags"` on the input for [E2E selector](https://github.com/realworld-apps/realworld/blob/main/specs/e2e/SELECTORS.md) compatibility.
+
 ```html
 <div class="editor-page">
   <div class="container page">
@@ -462,6 +464,7 @@ The Home page includes up to three tabs:
             </fieldset>
             <fieldset class="form-group">
               <input type="text" class="form-control" placeholder="Enter tags" />
+              <small class="form-text text-muted">Press Enter to add a tag</small>
               <div class="tag-list">
                 <span class="tag-default tag-pill"> <i class="ion-close-round"></i> tag </span>
               </div>

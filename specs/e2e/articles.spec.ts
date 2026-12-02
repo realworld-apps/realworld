@@ -29,6 +29,14 @@ test.describe('Articles', () => {
     await new Promise(resolve => setTimeout(resolve, 500));
   });
 
+  test('should document on the editor UI how to add tags', async ({ page }) => {
+    await page.goto('/editor', { waitUntil: 'load' });
+
+    const tagHint = page.locator('.editor-page form .form-text');
+    await expect(tagHint).toBeVisible();
+    await expect(tagHint).toHaveText(/press (enter|return) to add a tag/i);
+  });
+
   test('should create a new article', async ({ page }) => {
     const article = generateUniqueArticle();
 
