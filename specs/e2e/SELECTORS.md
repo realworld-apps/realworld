@@ -59,6 +59,13 @@ Inputs are located via the standard HTML `name` attribute.
 | `.tag-default` | `span`  | Base tag class          |
 | `.tag-pill`    | `span`  | Pill-shaped tag         |
 
+### Editor
+
+| Class          | Element | Purpose                                      |
+| -------------- | ------- | -------------------------------------------- |
+| `.editor-page` | `div`   | Editor page wrapper                          |
+| `.form-text`   | `small` | Required tag hint inside `.editor-page form` |
+
 ### Comments
 
 | Class                 | Element | Purpose                                   |
@@ -133,6 +140,12 @@ Buttons and links are located by visible text via `:has-text()`.
 | `Edit Article`          | `a`          | Article detail        |
 | `Edit Profile Settings` | `a`          | Profile page          |
 | `Home`                  | `a.nav-link` | Navbar                |
+
+### Form Hints (Required)
+
+| Pattern                                | Selector                       | Context |
+| -------------------------------------- | ------------------------------ | ------- |
+| `/press (enter\|return) to add a tag/i` | `.editor-page form .form-text` | Editor  |
 
 ---
 

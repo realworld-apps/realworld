@@ -8,7 +8,7 @@
  * Layout: container, row, col-xs-12, col-md-{3,6,8,9,10,12}, offset-md-{1,2,3}
  * Nav: navbar, navbar-{light,brand,nav}, nav, nav-{pills,item,link}, outline-active
  * Buttons: btn, btn-{sm,lg,primary,secondary}, btn-outline-{primary,secondary,danger}
- * Forms: form-group, form-control, form-control-lg
+ * Forms: form-group, form-control, form-control-lg, form-text
  * Cards: card, card-{block,footer,text}, comment-form
  * Pagination: pagination, page-item, page-link
  * Tags: tag-list, tag-default, tag-pill, tag-outline
@@ -18,7 +18,7 @@
  * User: user-info, user-img, user-pic
  * Misc: banner, logo-font, sidebar, feed-toggle, error-messages, counter,
  *       preview-link, author, date, info, attribution, active, disabled,
- *       pull-xs-right, text-xs-center, empty-feed-message
+ *       pull-xs-right, text-xs-center, text-muted, empty-feed-message
  *
  * NOTE: auth-page, settings-page, and empty-feed-message are semantic hooks
  * used in templates but require no dedicated styles.
@@ -438,6 +438,12 @@ fieldset {
 
 .form-group {
   margin-bottom: 1rem;
+}
+
+.form-text {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
 }
 
 /* ============================================================================
@@ -1077,6 +1083,10 @@ ul.tag-list li {
   text-align: center !important;
 }
 
+.text-muted {
+  color: var(--text-muted);
+}
+
 /* ============================================================================
  * FOOTER
  * ============================================================================ */
@@ -1518,6 +1528,10 @@ footer > .container {
 /* ============================================================================
  * EDITOR PAGE
  * ============================================================================ */
+
+.editor-page .tag-list {
+  margin-top: 0.5rem;
+}
 
 .editor-page .tag-list i {
   font-size: 0.6rem;

@@ -12,7 +12,7 @@ To make your implementation compatible with the E2E tests, it **must** follow th
 
 - Form input `name` attributes
 - Required CSS classes (layout, feed, tags, comments, profile, pagination, buttons, errors)
-- Required text content for buttons and links
+- Required text content for buttons, links, and form hints
 - Routes
 - A debug interface (`window.__conduit_debug__`)
 - LocalStorage key for the JWT token
