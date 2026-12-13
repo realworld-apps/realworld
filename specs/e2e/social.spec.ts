@@ -36,10 +36,10 @@ test.describe('Social Features', () => {
     }
 
     await followUser(page, targetUsername);
-    await expect(page.locator('button:has-text("Unfollow")')).toBeVisible();
+    await expect(page.locator('button').filter({ hasText: /^\s*Unfollow\b/i })).toBeVisible();
 
     await unfollowUser(page, targetUsername);
-    await expect(page.locator('button:has-text("Follow")')).toBeVisible();
+    await expect(page.locator('button').filter({ hasText: /^\s*Follow\b/i })).toBeVisible();
   });
 
   test('should view own profile', async ({ page }) => {
@@ -87,7 +87,7 @@ test.describe('Social Features', () => {
     await page.waitForSelector('h4', { timeout: 10000 });
 
     await expect(page.locator('h4')).toHaveText(targetUsername);
-    await expect(page.locator('button:has-text("Follow")')).toBeVisible();
+    await expect(page.locator('button').filter({ hasText: /^\s*Follow\b/i })).toBeVisible();
     await expect(
       page.locator('.user-info a[href="/settings"]').filter({ hasText: 'Edit Profile Settings' }),
     ).not.toBeVisible();
