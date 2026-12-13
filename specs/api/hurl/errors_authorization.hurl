@@ -59,6 +59,13 @@ HTTP 403
 jsonpath "$.errors.article[0]" == "forbidden"
 jsonpath "$[?count($.*) == 1]" exists
 
+# Verify the forbidden update left the article body unchanged
+GET {{host}}/api/articles/{{slug}}
+Authorization: Token {{token_a}}
+HTTP 200
+[Asserts]
+jsonpath "$.article.body" == "test"
+
 # User A creates a comment on the article
 POST {{host}}/api/articles/{{slug}}/comments
 Authorization: Token {{token_a}}
