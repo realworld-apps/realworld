@@ -1,0 +1,23 @@
+meta {
+  name: Verify the forbidden update left the article body unchanged
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{host}}/api/articles/{{slug}}
+  body: none
+  auth: none
+}
+
+headers {
+  Authorization: Token {{token_a}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+script:post-response {
+  expect(res.body.article.body).to.eql("test");
+}
